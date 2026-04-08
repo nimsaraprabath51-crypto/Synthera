@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Quantora AI generators for photo, video, avatar, brand systems, and campaign orchestration."
+    />
+    <title>Quantora AI Generators</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="generators">
+    <div class="page-shell">
+      <div class="page-noise"></div>
+      <div class="aurora aurora-a"></div>
+      <div class="aurora aurora-b"></div>
+
+      <header class="topbar" id="site-header"></header>
+
+      <main>
+        <section class="page-hero section page-hero-compact">
+          <div class="page-copy reveal-up">
+            <span class="eyebrow">Generator Suite</span>
+            <h1>Create photo, video, avatars, and launch assets from one production workspace.</h1>
+            <p class="page-lede">
+              This page is designed to feel more product-led, with clearer tool positioning and a
+              stronger review surface for generation work.
+            </p>
+            <div class="tag-row hero-tags">
+              <span class="soft-tag">Photo realism</span>
+              <span class="soft-tag">Cinematic video</span>
+              <span class="soft-tag">Brand governance</span>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal-up delay-1">
+            <div class="panel-window">
+              <div class="panel-topline">
+                <span class="eyebrow soft">Generator Matrix</span>
+                <strong>Six product lanes</strong>
+              </div>
+              <div class="panel-stack mini-grid">
+                <article class="panel-card"><span>Photo</span><strong>Catalog to editorial</strong></article>
+                <article class="panel-card"><span>Video</span><strong>Teasers to reels</strong></article>
+                <article class="panel-card"><span>Avatar</span><strong>Voice + face</strong></article>
+                <article class="panel-card"><span>Brand</span><strong>Rules + memory</strong></article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">
+            <span class="eyebrow">Products</span>
+            <h2>Each generator has a clearer role, workflow, and business context.</h2>
+            <p>
+              Visitors can understand what each tool is for instead of moving through unrelated
+              sections.
+            </p>
+          </div>
+          <div id="product-tabs"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">
+            <span class="eyebrow">Live Render Workspace</span>
+            <h2>Generate photorealistic concepts inside a production-style review surface.</h2>
+            <p>
+              Write the brief, choose a direction, and review the result with render settings,
+              prompt context, and recent outputs in one place.
+            </p>
+          </div>
+
+          <div class="photo-generator-shell">
+            <form class="photo-generator-form reveal-up" id="photo-generator-form">
+              <div class="generator-form-header">
+                <span class="eyebrow soft">Render Brief</span>
+                <h3>Describe the subject, material, lighting, and mood you want to render.</h3>
+                <p>
+                  Specific prompts usually create cleaner results. Mention what the viewer should
+                  notice first and how the scene should feel.
+                </p>
+              </div>
+
+              <label class="field-block">
+                <span>Prompt</span>
+                <textarea
+                  id="photo-prompt"
+                  rows="6"
+                  placeholder="Example: A premium silver perfume bottle on dark volcanic stone with cinematic rim lighting and luxury editorial shadows"
+                ></textarea>
+              </label>
+
+              <div class="generator-option-grid">
+                <label class="field-block">
+                  <span>Style</span>
+                  <select id="photo-style">
+                    <option value="luxury">Luxury Product</option>
+                    <option value="editorial">Editorial Fashion</option>
+                    <option value="portrait">Professional Portrait</option>
+                    <option value="architecture">Interior / Architecture</option>
+                  </select>
+                </label>
+
+                <label class="field-block">
+                  <span>Framing</span>
+                  <select id="photo-framing">
+                    <option value="square">Square composition</option>
+                    <option value="portrait">Portrait composition</option>
+                    <option value="landscape">Landscape composition</option>
+                    <option value="closeup">Close-up composition</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="photo-enhance" checked />
+                <span>Add photorealistic enhancement</span>
+              </label>
+
+              <div class="page-actions compact-actions">
+                <button class="button primary" type="submit" id="photo-generate-button">
+                  Generate Photo
+                </button>
+                <button class="button ghost" type="button" id="photo-sample-button">
+                  Use Sample Prompt
+                </button>
+              </div>
+
+              <p class="generator-note">
+                Live image generation depends on browser network access and third-party service
+                availability.
+              </p>
+
+              <div class="generator-brief-grid">
+                <article class="brief-note">
+                  <strong>Best prompts</strong>
+                  <span>Lead with the product or subject, then add environment, lighting, and mood.</span>
+                </article>
+                <article class="brief-note">
+                  <strong>More realistic results</strong>
+                  <span>Keep the scene specific and avoid stacking too many conflicting instructions.</span>
+                </article>
+                <article class="brief-note">
+                  <strong>Review faster</strong>
+                  <span>Use session history to compare renders without rewriting the full prompt.</span>
+                </article>
+              </div>
+            </form>
+
+            <div class="photo-result-shell reveal-up delay-1">
+              <div class="photo-result-topline">
+                <div>
+                  <span class="eyebrow soft">Render Workspace</span>
+                  <strong id="photo-status">Waiting for your prompt</strong>
+                </div>
+                <span class="render-badge" id="photo-badge">Idle</span>
+              </div>
+
+              <div class="photo-workspace">
+                <div class="photo-stage">
+                  <div class="photo-canvas-frame">
+                    <div class="photo-canvas" id="photo-canvas">
+                      <div class="photo-placeholder" id="photo-placeholder">
+                        <strong>Ready to render</strong>
+                        <span>Your image preview will appear here.</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="photo-meta-grid" id="photo-meta-grid"></div>
+                </div>
+
+                <aside class="render-sidebar">
+                  <section class="render-card">
+                    <div class="render-card-head">
+                      <span class="eyebrow soft">Active Brief</span>
+                      <strong>Current Request</strong>
+                    </div>
+                    <p class="render-prompt" id="photo-active-prompt">
+                      No prompt has been submitted yet.
+                    </p>
+                    <div class="render-tag-row" id="photo-active-tags"></div>
+                  </section>
+
+                  <section class="render-card">
+                    <div class="render-card-head">
+                      <span class="eyebrow soft">Pipeline</span>
+                      <strong>Render Status</strong>
+                    </div>
+                    <div class="render-stage-list" id="photo-stage-list"></div>
+                  </section>
+
+                  <section class="render-card">
+                    <div class="render-card-head">
+                      <span class="eyebrow soft">Recent Renders</span>
+                      <strong>Session History</strong>
+                    </div>
+                    <div class="render-history-list" id="photo-history"></div>
+                  </section>
+                </aside>
+              </div>
+
+              <div class="page-actions compact-actions">
+                <a class="button ghost disabled-link" id="photo-download" download="quantora-photo.png">
+                  Download Image
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section split-section">
+          <div class="split-copy reveal-up">
+            <div class="section-title">
+              <span class="eyebrow">Beyond The Render</span>
+              <h2>The generator story now covers workflow, control, and delivery.</h2>
+              <p>
+                These supporting cards explain the work around generation, not just the image that
+                comes out at the end.
+              </p>
+            </div>
+          </div>
+
+          <div class="spotlight-grid" id="generator-features"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer" id="site-footer"></footer>
+    </div>
+
+    <script src="site.js" defer></script>
+  </body>
+</html>
